@@ -5,26 +5,6 @@ import { dirname, join } from "node:path";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-export const C = {
-  bg: "#06070D",
-  panel: "#0C0E1A",
-  panel2: "#111427",
-  line: "rgba(255,255,255,0.08)",
-  text: "#F4F4F8",
-  muted: "#9095AD",
-  dim: "#5A5F7A",
-  rose: "#F75C7E",
-  violet: "#8B5CF6",
-  cyan: "#22D3EE",
-  gold: "#FBBF24",
-  green: "#34D399",
-};
-
-export const SANS =
-  "'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,Roboto,'Helvetica Neue',Arial,sans-serif";
-export const MONO =
-  "'JetBrains Mono','Cascadia Code','SF Mono',SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace";
-
 export const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -32,30 +12,6 @@ export const esc = (s) =>
 export function rng(seed = 7) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-}
-
-export const brandGradient = (id, extra = "") => `
-  <linearGradient id="${id}" ${extra || 'x1="0" y1="0" x2="1" y2="0"'}>
-    <stop offset="0" stop-color="${C.rose}"/>
-    <stop offset="0.5" stop-color="${C.violet}"/>
-    <stop offset="1" stop-color="${C.cyan}"/>
-  </linearGradient>`;
-
-// Rounded dark panel with hairline border + animated gradient glow edge.
-export function frame(w, h, { r = 28, id = "f", glow = true } = {}) {
-  return {
-    defs: `
-    <clipPath id="${id}Clip"><rect width="${w}" height="${h}" rx="${r}"/></clipPath>
-    <linearGradient id="${id}Edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${w}" y2="${h}">
-      <stop offset="0" stop-color="${C.rose}" stop-opacity="0.9"/>
-      <stop offset="0.35" stop-color="${C.violet}" stop-opacity="0.15"/>
-      <stop offset="0.65" stop-color="${C.cyan}" stop-opacity="0.15"/>
-      <stop offset="1" stop-color="${C.cyan}" stop-opacity="0.9"/>
-      ${glow ? `<animateTransform attributeName="gradientTransform" type="rotate" values="0 ${w / 2} ${h / 2};360 ${w / 2} ${h / 2}" dur="14s" repeatCount="indefinite"/>` : ""}
-    </linearGradient>`,
-    bg: `<rect width="${w}" height="${h}" rx="${r}" fill="${C.panel}"/>`,
-    edge: `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="${r - 1}" fill="none" stroke="url(#${id}Edge)" stroke-width="2"/>`,
-  };
 }
 
 export const svg = (w, h, body, title) =>
@@ -83,3 +39,30 @@ export function glyph(name) {
   const raw = readFileSync(join(ROOT, "assets/icons", `si-${name}.svg`), "utf8");
   return raw.match(/ d="([^"]+)"/)[1];
 }
+
+/* ------------------------------------------------------------ "Above the clouds" design system */
+export const SKY = { night: "#0A1026", dusk: "#3A3566", sky: "#0A9ADB", rose: "#E58E7B", cloud: "#F4F1EE", sun: "#FFB84D" };
+
+const GLYPHS = JSON.parse(readFileSync(join(ROOT, "scripts/type/glyphs.json"), "utf8"));
+const at = (face, str, i) => GLYPHS[face].glyphs[str[i]] ?? GLYPHS[face].glyphs["?"];
+// Width of a line set in one of the exported faces (display, title, sans, bold).
+export function measure(str, { face = "sans", size = 32, track = 0 } = {}) {
+  str = String(str); let w = 0;
+  for (let i = 0; i < str.length; i++) w += at(face, str, i)[0] + (GLYPHS[face].kern[str.slice(i, i + 2)] ?? 0) + track * 1000;
+  return (w * size) / 1000;
+}
+// Text drawn as outlines: identical on every device, no fonts needed.
+export function text(str, x, y, { face = "sans", size = 32, fill = SKY.cloud, anchor = "start", track = 0, attrs = "" } = {}) {
+  str = String(str); const k = size / 1000; let cx = 0, d = "";
+  const x0 = x - measure(str, { face, size, track }) * (anchor === "middle" ? 0.5 : anchor === "end" ? 1 : 0);
+  for (let i = 0; i < str.length; i++) {
+    const g = at(face, str, i);
+    if (g[1]) d += `<path transform="translate(${cx})" d="${g[1]}"/>`;
+    cx += g[0] + (GLYPHS[face].kern[str.slice(i, i + 2)] ?? 0) + track * 1000;
+  }
+  return `<g transform="translate(${x0.toFixed(1)} ${y}) scale(${k})" fill="${fill}" ${attrs}>${d}</g>`;
+}
+export const dataUri = (rel) => {
+  const ext = rel.split(".").pop(), mime = { jpg: "image/jpeg", webp: "image/webp", avif: "image/avif", png: "image/png" }[ext];
+  return `data:${mime};base64,${readFileSync(join(ROOT, rel)).toString("base64")}`;
+};

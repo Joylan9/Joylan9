@@ -1,118 +1,145 @@
 <!--
-  Profile README for @Joylan9
-  Static art lives in assets/ (rebuild: node scripts/build-static.mjs).
-  Live cards are regenerated every 6h by .github/workflows/profile.yml and published to the `output` branch.
+  Above the clouds: one sky across one day, from dawn to night.
+  Films: scripts/sky (rendered locally). Vector art: node scripts/build-static.mjs
+  Live cards are redrawn every 6 hours by .github/workflows/profile.yml and published to the `output` branch.
 -->
 
+<!-- Dawn -->
+<p>
 <a href="https://portfolio-l3xs.vercel.app/">
-  <img src="assets/hero.svg" width="100%" alt="Joylan Dsouza — Full-Stack Developer, AI Agent Engineer, UI Craftsman" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/sky/dawn-flight-tall-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/dawn-flight-still.webp" />
+  <source media="(max-width: 600px)" type="image/avif" srcset="assets/sky/dawn-flight-tall.avif" />
+  <source type="image/avif" srcset="assets/sky/dawn-flight.avif" />
+  <img src="assets/sky/dawn-flight.webp" width="100%" alt="Joylan Dsouza, full-stack developer and AI agent engineer in India. Available for freelance work." />
+</picture>
 </a>
-
-<p align="center">
-  <a href="https://portfolio-l3xs.vercel.app/"><img src="assets/cta-portfolio.svg" width="240" alt="Explore my portfolio" /></a>
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Joylan9&label=PROFILE%20VIEWS&color=8B5CF6&style=for-the-badge" alt="Profile views" />
+  <a href="https://portfolio-l3xs.vercel.app/"><img src="assets/cta-portfolio.svg" width="220" alt="View my portfolio" /></a>
 </p>
 
-<img src="assets/divider.svg" width="100%" alt="" />
-
-<!-- ─────────────────────────────── 01 · ABOUT ─────────────────────────────── -->
-
+<!-- Morning: about -->
+<p>
+<a href="https://portfolio-l3xs.vercel.app/">
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-about-light.svg" />
-  <img src="assets/header-about.svg" width="100%" alt="01 / About me — The human behind the commits" />
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/sky/morning-tall-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/morning-still.webp" />
+  <source media="(max-width: 600px)" type="image/avif" srcset="assets/sky/morning-tall.avif" />
+  <source type="image/avif" srcset="assets/sky/morning.avif" />
+  <img src="assets/sky/morning.webp" width="100%" alt="I build immersive sites, smart-home apps and company platforms, from first sketch to launch." />
 </picture>
-
-<img src="assets/about.svg" width="100%" alt="const joylan = { role: 'Full-Stack Developer', based: 'India', focus: ['AI Agents', 'SaaS', 'UI'], building: 'TraceAI', available: true }" />
-
-<p align="center">
-  I turn caffeine and curiosity into clean, scalable products — from <b>AI agent platforms</b> to <b>pixel-perfect interfaces</b>.<br/>
-  Currently exploring the intersection of <b>LLM agents and modern web engineering</b>. Reach me at <a href="mailto:joylan928@gmail.com">joylan928@gmail.com</a>.
+</a>
 </p>
 
-<!-- ───────────────────────────── 02 · SERVICES ────────────────────────────── -->
+I turn caffeine and curiosity into clean, scalable products, from **AI agent platforms** to **pixel-perfect interfaces**. Right now I'm exploring where **LLM agents and modern web engineering** meet. Write to me at [joylan928@gmail.com](mailto:joylan928@gmail.com).
 
+<!-- Noon: work -->
+<p>
+<a href="https://github.com/Joylan9?tab=repositories">
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-services-light.svg" />
-  <img src="assets/header-services.svg" width="100%" alt="02 / Services — What I can build for you" />
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/sky/noon-tall-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/noon-still.webp" />
+  <source media="(max-width: 600px)" type="image/avif" srcset="assets/sky/noon-tall.avif" />
+  <source type="image/avif" srcset="assets/sky/noon.avif" />
+  <img src="assets/sky/noon.webp" width="100%" alt="Selected work: three live sites" />
 </picture>
-
-<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry"><img src="assets/service-web.svg" width="100%" alt="Websites & Landing Pages" /></a>
-<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry"><img src="assets/service-apps.svg" width="100%" alt="Mobile Apps" /></a>
-<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry"><img src="assets/service-ai.svg" width="100%" alt="AI Agents & Automation" /></a>
-<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry"><img src="assets/service-saas.svg" width="100%" alt="SaaS & Web Apps" /></a>
-<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry"><img src="assets/service-backend.svg" width="100%" alt="Backend & APIs" /></a>
-<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry"><img src="assets/service-design.svg" width="100%" alt="UI / UX Design" /></a>
-
-<img src="assets/workflow.svg" width="100%" alt="My workflow: Discover, Design, Build, Test, Launch, Grow" />
-
-<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry"><img src="assets/hire-banner.svg" width="100%" alt="Got an idea? Let's ship it — start a project" /></a>
-
-<!-- ───────────────────────────── 03 · TECH STACK ───────────────────────────── -->
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-stack-light.svg" />
-  <img src="assets/header-stack.svg" width="100%" alt="03 / Tech stack — Tools I build worlds with" />
-</picture>
-
-<img src="assets/stack.svg" width="100%" alt="Tech stack: TypeScript, JavaScript, Python, Java, Dart, React, Next.js, Tailwind, Flutter, Node.js, Express, FastAPI, Docker, MongoDB, MySQL, Redis, Firebase, Hostinger, TensorFlow, PyTorch, OpenCV, Git, GitHub, VS Code, Postman, Figma, Notion" />
-
-<!-- ──────────────────────────── 04 · FEATURED WORK ─────────────────────────── -->
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-work-light.svg" />
-  <img src="assets/header-work.svg" width="100%" alt="04 / Featured work — Things I've shipped" />
-</picture>
-
-<!-- Live sites: auto-sliding screenshots (rebuild with node scripts/build-static.mjs) -->
-<a href="https://portfolio-l3xs.vercel.app/"><img src="assets/showcase-portfolio.svg" width="100%" alt="3D Portfolio — live screenshots" /></a>
-<a href="https://ishaliving.co.in/app/login"><img src="assets/showcase-isha.svg" width="100%" alt="ISHA Pro smart-home app — live screenshots" /></a>
-<a href="https://sovirtechnologies.in"><img src="assets/showcase-sovir.svg" width="100%" alt="SoVir Technologies website — live screenshots" /></a>
-
-<p align="center">
-  <a href="https://github.com/Joylan9?tab=repositories"><b>Browse all repositories →</b></a>
+</a>
 </p>
 
-<!-- ─────────────────────────── 05 · GITHUB UNIVERSE ────────────────────────── -->
-
+<p>
+<a href="https://portfolio-l3xs.vercel.app/">
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-stats-light.svg" />
-  <img src="assets/header-stats.svg" width="100%" alt="05 / GitHub universe — Numbers that never sleep" />
+  <source media="(max-width: 600px)" srcset="assets/showcase-portfolio-tall.svg" />
+  <img src="assets/showcase-portfolio.svg" width="100%" alt="3D Portfolio: scroll-driven WebGL, built with Next.js and Three.js. Four sliding screenshots." />
 </picture>
+</a>
+</p>
 
-<img src="https://raw.githubusercontent.com/Joylan9/Joylan9/output/overview.svg" width="100%" alt="GitHub contribution overview: yearly total, streaks, pull requests and weekly activity" />
+<p>
+<a href="https://ishaliving.co.in/app/login">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/showcase-isha-tall.svg" />
+  <img src="assets/showcase-isha.svg" width="100%" alt="ISHA Pro: smart-home app that runs lights, fans and scenes. Four sliding screenshots." />
+</picture>
+</a>
+</p>
 
-<img src="https://raw.githubusercontent.com/Joylan9/Joylan9/output/skyline.svg" width="100%" alt="3D contribution skyline for the last 12 months" />
+<p>
+<a href="https://sovirtechnologies.in">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/showcase-sovir-tall.svg" />
+  <img src="assets/showcase-sovir.svg" width="100%" alt="SoVir Technologies: website for an industrial automation company. Four sliding screenshots." />
+</picture>
+</a>
+</p>
 
-<img src="https://raw.githubusercontent.com/Joylan9/Joylan9/output/languages.svg" width="100%" alt="Most used languages across my repositories" />
+<p align="center"><a href="https://github.com/Joylan9?tab=repositories"><b>Browse all repositories</b></a></p>
 
+<!-- Golden hour: services and tools -->
+<p>
+<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/sky/golden-tall-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/golden-still.webp" />
+  <source media="(max-width: 600px)" type="image/avif" srcset="assets/sky/golden-tall.avif" />
+  <source type="image/avif" srcset="assets/sky/golden.avif" />
+  <img src="assets/sky/golden.webp" width="100%" alt="What I can build for you: websites and landing pages, mobile apps, AI agents and automation, SaaS and web apps, backend and APIs, UI/UX design. How it goes: discover, design, build, test, launch, grow." />
+</picture>
+</a>
+</p>
+
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/sky/board-tall-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/board-still.webp" />
+  <source media="(max-width: 600px)" srcset="assets/stack-tall.svg" />
+  <img src="assets/stack.svg" width="100%" alt="Tools I work with: TypeScript, JavaScript, Python, Java, Rust, C++, Dart, HTML, CSS, React, Next.js, Tailwind, Flutter, Vite, Motion, Node.js, Express, Fastify, FastAPI, Zod, PostgreSQL, MongoDB, MySQL, Redis, Drizzle, Firebase, MQTT, Docker, nginx, Actions, Linux, Lambda, Google Cloud, Hostinger, PM2, WireGuard, Tailscale, Home Assistant, ESP32, ESPHome, Raspberry Pi, Claude Code, Codex, Ollama, Llama 3, TensorFlow, PyTorch, OpenCV, Git, GitHub, VS Code, Postman, Figma, Notion" />
+</picture>
+</p>
+
+<!-- Dusk: live GitHub activity -->
+<p>
+<a href="https://github.com/Joylan9">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/sky/dusk-tall-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/dusk-still.webp" />
+  <source media="(max-width: 600px)" type="image/avif" srcset="assets/sky/dusk-tall.avif" />
+  <source type="image/avif" srcset="assets/sky/dusk.avif" />
+  <img src="assets/sky/dusk.webp" width="100%" alt="GitHub activity: live numbers, refreshed every six hours" />
+</picture>
+</a>
+</p>
+
+<img src="https://raw.githubusercontent.com/Joylan9/Joylan9/output/skyline.svg" width="100%" alt="My contributions in the last year, drawn as a city above the clouds" />
+<img src="https://raw.githubusercontent.com/Joylan9/Joylan9/output/overview.svg" width="100%" alt="Streaks, active days, total contributions, pull requests, repositories and commits per week" />
+<img src="https://raw.githubusercontent.com/Joylan9/Joylan9/output/languages.svg" width="100%" alt="Languages across my repositories" />
+
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Joylan9/Joylan9/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Joylan9/Joylan9/output/github-snake.svg" />
-  <img src="https://raw.githubusercontent.com/Joylan9/Joylan9/output/github-snake-dark.svg" width="100%" alt="Snake eating my contribution graph" />
+  <img src="https://raw.githubusercontent.com/Joylan9/Joylan9/output/github-snake.svg" width="100%" alt="A snake eating my contribution graph" />
 </picture>
-
-<!-- ──────────────────────────── 06 · ACHIEVEMENTS ──────────────────────────── -->
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-badges-light.svg" />
-  <img src="assets/header-badges.svg" width="100%" alt="06 / Achievements — Badges & milestones" />
-</picture>
-
-<p align="center">
-  <a href="https://holopin.io/@joylan9"><img src="https://holopin.me/joylan9" width="100%" alt="@joylan9's Holopin board" /></a>
 </p>
 
-<!-- ────────────────────────────── 07 · CONNECT ─────────────────────────────── -->
+<p align="center">
+  <a href="https://holopin.io/@joylan9"><img src="https://holopin.me/joylan9" width="100%" alt="My Holopin badge board" /></a>
+</p>
 
+<!-- Night: contact -->
+<p>
+<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry">
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-connect-light.svg" />
-  <img src="assets/header-connect.svg" width="100%" alt="07 / Connect — Let's build something iconic" />
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/sky/night-tall-still.webp" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/night-still.webp" />
+  <source media="(max-width: 600px)" type="image/avif" srcset="assets/sky/night-tall.avif" />
+  <source type="image/avif" srcset="assets/sky/night.avif" />
+  <img src="assets/sky/night.webp" width="100%" alt="Have an idea? Let’s build it. Email joylan928@gmail.com" />
 </picture>
-
-<a href="mailto:joylan928@gmail.com?subject=Project%20inquiry"><img src="assets/terminal.svg" width="100%" alt="npx hire-joylan — idea to production" /></a>
+</a>
+</p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/joylan-dsouza-31b056263"><img src="assets/social-linkedin.svg" width="150" alt="LinkedIn" /></a>
@@ -124,4 +151,6 @@
   <a href="https://pinterest.com/joylan_7"><img src="assets/social-pinterest.svg" width="150" alt="Pinterest" /></a>
 </p>
 
-<img src="assets/footer.svg" width="100%" alt="Thanks for stopping by — crafted with code & coffee by Joylan Dsouza" />
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=Joylan9&label=Profile%20views&color=3A3566&style=flat" alt="Profile views" />
+</p>

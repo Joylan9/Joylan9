@@ -1,93 +1,49 @@
-// Auto-sliding "browser window" showcase cards built from screenshots in assets/shots/<slug>-1..4.jpg.
-// Screenshots are embedded as data URIs because GitHub renders SVGs as <img>, which blocks external files.
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+// Work scenes: one colour field per project, a centred slide with its neighbours peeking in, sliding by itself in an endless loop.
+// Screenshots (assets/shots/<slug>-1..4.jpg) are embedded because GitHub shows SVGs as images, which blocks outside files.
+import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { C, SANS, MONO, ROOT, esc, brandGradient, frame, svg } from "./theme.mjs";
+import { ROOT, SKY, dataUri, measure, svg, text } from "./theme.mjs";
 
-const REDUCED = `@media (prefers-reduced-motion: reduce){*{animation:none!important}}`;
+const { night, cloud, sun } = SKY;
 export const SHOWCASE = [
-  { slug: "portfolio", title: "3D Portfolio", url: "portfolio-l3xs.vercel.app",
-    tagline: "Immersive, scroll-driven WebGL portfolio", tags: ["Next.js", "Three.js", "R3F", "GSAP"] },
-  { slug: "isha", title: "ISHA Pro", url: "ishaliving.co.in",
-    tagline: "Smart-home app to control lights, fans & more", tags: ["PWA", "Smart Home", "IoT", "Real-time"] },
-  { slug: "sovir", title: "SoVir Technologies", url: "sovirtechnologies.in",
-    tagline: "Industrial automation company website", tags: ["Corporate site", "Lead capture", "SEO", "Responsive"] },
+  { slug: "portfolio", title: "3D Portfolio", line: "Scroll-driven WebGL, built with Next.js and Three.js", field: "#0A7FC0", ink: "#FFFFFF" },
+  { slug: "isha", title: "ISHA Pro", line: "Smart-home app that runs lights, fans and scenes", field: "#DCE5FB", ink: night },
+  { slug: "sovir", title: "SoVir Technologies", line: "Website for an industrial automation company", field: "#101C46", ink: cloud },
 ];
 
-function card({ slug, title, url, tagline, tags }, i) {
-  const shots = [1, 2, 3, 4].map((k) => join(ROOT, "assets/shots", `${slug}-${k}.jpg`)).filter(existsSync);
+// tall: the phone version, with larger type and the button under the slides.
+function card({ slug, title, line, field, ink }, tall) {
+  const shots = [1, 2, 3, 4].map((k) => `assets/shots/${slug}-${k}.jpg`).filter((p) => existsSync(join(ROOT, p)));
   if (!shots.length) return null;
-  const W = 1600, BX = 40, BW = 1520, VH = Math.round((BW * 900) / 1440), TOP = 170, CH = 56;
-  const H = TOP + CH + VH + 90;
-  const N = shots.length, HOLD = 3.4, MOVE = 0.8, DUR = N * (HOLD + MOVE);
-  // Keyframes: hold each slide, then slide left; the last slide eases back to the first.
-  const kf = [];
-  for (let k = 0; k < N; k++) {
-    const a = (k * (HOLD + MOVE)) / DUR * 100, b = a + (HOLD / DUR) * 100;
-    kf.push(`${a.toFixed(2)}%,${b.toFixed(2)}%{transform:translateX(${-k * BW}px)}`);
-  }
-  kf.push(`100%{transform:translateX(0)}`);
-  const imgs = shots.map((p, k) =>
-    `<image x="${k * BW}" y="0" width="${BW}" height="${VH}" preserveAspectRatio="xMidYMin slice" href="data:image/jpeg;base64,${readFileSync(p).toString("base64")}"/>`).join("");
-  const dots = shots.map((_, k) => {
-    const x = W / 2 - (N - 1) * 22 + k * 44;
-    return `<rect x="${x - 7}" y="${H - 48}" width="14" height="14" rx="7" fill="rgba(255,255,255,.18)"/>
-      <rect x="${x - 7}" y="${H - 48}" width="14" height="14" rx="7" fill="url(#vB)" class="dot" style="animation-delay:${(k * (HOLD + MOVE)).toFixed(2)}s"/>`;
-  }).join("");
-  const dotOn = (HOLD + MOVE) / DUR * 100;
-  let cx = W - 40;
-  const chips = [...tags].reverse().map((t) => {
-    const w = t.length * 14 + 40; cx -= w;
-    const el = `<rect x="${cx}" y="96" width="${w}" height="42" rx="21" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/><text x="${cx + w / 2}" y="123" text-anchor="middle" class="chip">${esc(t)}</text>`;
-    cx -= 12;
-    return el;
-  }).join("");
-  const f = frame(W, H, { id: "v" });
+  const [W, SW, SH, GAP, Y, H, B, M, ts] = tall ? [720, 624, 390, 22, 256, 800, 40, 44, 78] : [1600, 1240, 775, 44, 290, 1155, 40, 84, 124];
+  const X = (W - SW) / 2, N = shots.length, STEP = SW + GAP, P = tall ? 23 : 46;
+  const HOLD = 2.6, MOVE = 1, DUR = N * (HOLD + MOVE), kf = (fn) => Array.from({ length: N }, (_, k) => {
+    const a = (k * (HOLD + MOVE) / DUR) * 100, b = a + (HOLD / DUR) * 100; return `${a.toFixed(2)}%,${b.toFixed(2)}%{${fn(k)}}`; }).join("") + `100%{${fn(N)}}`;
+  const defs = shots.map((p, k) => `<image id="s${k}" width="${SW + P * 2.6}" height="${SH}" x="${-P * 1.3}" preserveAspectRatio="xMidYMin slice" href="${dataUri(p)}"/>`).join("");
+  // Slides -1..N+1 reuse the same pictures, so the last one flows into the first without a jump.
+  const slides = Array.from({ length: N + 2 }, (_, j) => j - 1).map((k) =>
+    `<g transform="translate(${k * STEP} 0)" clip-path="url(#r)"><g class="px"><use href="#s${(k + N) % N}" transform="translate(${k * P} 0)"/></g></g>`).join("");
+  const lw = measure("Open live site", { face: "bold", size: B }) + 76, bx = tall ? M : W - M - lw, by = tall ? Y + SH + 36 : 76, words = line.split(" ");
+  const rows = [""]; for (const w of words) { const t = `${rows.at(-1)} ${w}`.trim(); if (measure(t, { face: "bold", size: 35 }) > W - M * 2 && tall) rows.push(w); else rows[rows.length - 1] = t; }
   const body = `
-<defs>${f.defs}${brandGradient("vB")}
-  <clipPath id="vp"><rect x="${BX}" y="${TOP + CH}" width="${BW}" height="${VH}"/></clipPath>
-  <clipPath id="win"><rect x="${BX}" y="${TOP}" width="${BW}" height="${CH + VH}" rx="18"/></clipPath>
-</defs>
+<defs>${defs}<clipPath id="r"><rect width="${SW}" height="${SH}" rx="22"/></clipPath></defs>
 <style>
-  .k{font:600 22px ${MONO};letter-spacing:5px;fill:${C.muted}}
-  .t{font:800 60px ${SANS};letter-spacing:-2px;fill:${C.text}}
-  .tg{font:600 28px ${SANS};fill:url(#vB)}
-  .chip{font:600 19px ${MONO};fill:${C.text}}
-  .url{font:500 22px ${MONO};fill:${C.muted}}
-  .strip{animation:slide ${DUR}s cubic-bezier(.7,0,.25,1) infinite}
-  @keyframes slide{${kf.join("")}}
-  .dot{opacity:0;animation:dot ${DUR}s steps(1) infinite}
-  @keyframes dot{0%{opacity:1}${dotOn.toFixed(2)}%,100%{opacity:0}}
-  .live{animation:live 2s ease-in-out infinite}
-  @keyframes live{50%{opacity:.35}}
-  ${REDUCED}
+  .st{animation:st ${DUR}s cubic-bezier(.76,0,.24,1) infinite}@keyframes st{${kf((k) => `transform:translateX(${-k * STEP}px)`)}}
+  .px{animation:px ${DUR}s cubic-bezier(.76,0,.24,1) infinite}@keyframes px{${kf((k) => `transform:translateX(${-k * P}px)`)}}
+  @media (prefers-reduced-motion:reduce){.st,.px{animation:none}}
 </style>
-<g clip-path="url(#vClip)">
-  ${f.bg}
-  <text x="40" y="62" class="k"><tspan fill="${C.rose}">LIVE PROJECT 0${i + 1}</tspan>  ·  <tspan fill="${C.green}" class="live">● ONLINE</tspan></text>
-  <text x="36" y="126" class="t">${esc(title)}</text>
-  <text x="40" y="160" class="tg">${esc(tagline)}</text>
-  ${chips}
-  <g clip-path="url(#win)">
-    <rect x="${BX}" y="${TOP}" width="${BW}" height="${CH}" fill="${C.panel2}"/>
-    <circle cx="${BX + 30}" cy="${TOP + 28}" r="8" fill="#FF5F57"/><circle cx="${BX + 56}" cy="${TOP + 28}" r="8" fill="#FEBC2E"/><circle cx="${BX + 82}" cy="${TOP + 28}" r="8" fill="#28C840"/>
-    <rect x="${BX + 420}" y="${TOP + 11}" width="${BW - 840}" height="34" rx="17" fill="${C.bg}"/>
-    <text x="${W / 2}" y="${TOP + 35}" text-anchor="middle" class="url">🔒 ${esc(url)}</text>
-    <rect x="${BX}" y="${TOP + CH}" width="${BW}" height="${VH}" fill="#fff"/>
-    <g clip-path="url(#vp)"><g transform="translate(${BX} ${TOP + CH})"><g class="strip">${imgs}</g></g></g>
-  </g>
-  <rect x="${BX + 0.75}" y="${TOP + 0.75}" width="${BW - 1.5}" height="${CH + VH - 1.5}" rx="17.5" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
-  ${dots}
-</g>
-${f.edge}`;
-  return svg(W, H + 28, body, `${title} — ${tagline} (${url})`);
+<rect width="${W}" height="${H}" fill="${field}"/>
+${text(title, M, tall ? 104 : 150, { face: "title", size: Math.min(ts, (ts * (W - M * 2)) / measure(title, { face: "title", size: ts })), fill: ink, track: -0.015 })}
+${rows.map((t, i) => text(t, M + (tall ? 2 : 6), (tall ? 166 : 224) + i * 46, { face: "bold", size: tall ? 35 : 44, fill: ink })).join("")}
+<rect x="${bx}" y="${by}" width="${lw}" height="84" rx="42" fill="${sun}"/>${text("Open live site", bx + lw / 2, by + 56, { face: "bold", size: B, fill: night, anchor: "middle" })}
+<g transform="translate(${X} ${Y})"><g class="st">${slides}</g></g>`;
+  return svg(W, H, body, `${title}: ${line}. Four live screenshots.`);
 }
-
 export function buildShowcase() {
-  SHOWCASE.forEach((p, i) => {
-    const out = card(p, i);
-    if (!out) return console.log(`showcase-${p.slug}: no screenshots, skipped`);
-    writeFileSync(join(ROOT, "assets", `showcase-${p.slug}.svg`), out);
-    console.log(`assets/showcase-${p.slug}.svg  ${(out.length / 1024).toFixed(0)} KB`);
-  });
+  for (const p of SHOWCASE) for (const tall of [false, true]) {
+    const out = card(p, tall), name = `showcase-${p.slug}${tall ? "-tall" : ""}.svg`;
+    if (!out) { console.log(`${name}: no screenshots, skipped`); continue; }
+    writeFileSync(join(ROOT, "assets", name), out);
+    console.log(`assets/${name}  ${(out.length / 1024).toFixed(0)} KB`);
+  }
 }

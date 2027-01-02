@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 22
 
-      # Self-hosted stat cards: overview, 3D skyline, languages, project cards.
+      # Self-hosted stat cards: contribution city, overview, languages.
       - name: Generate stat cards
         run: node scripts/build-stats.mjs dist
         env:
@@ -41,8 +41,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=#8B5CF6&color_dots=#EBEDF0,#FBD0DA,#F7A3B6,#F7708F,#E0335A
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#22D3EE&color_dots=#161B22,#4C1D3A,#7A2950,#B83C6A,#F75C7E
+            dist/github-snake.svg?color_snake=#E58E7B&color_dots=#EBEDF0,#F6D9C4,#F0B49C,#E58E7B,#B9627E
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#FFB84D&color_dots=#161B22,#3A3566,#6E4684,#B96F9C,#E58E7B
 
       # Only publishes when every step above succeeded, so a failed run never wipes the live cards.
       - name: Publish to output branch

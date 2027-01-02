@@ -1,27 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="112" viewBox="0 0 400 112" role="img" aria-label="LinkedIn" fill="none">
 <title>LinkedIn</title>
-
-<defs>
-  <clipPath id="c"><rect width="400" height="112" rx="28"/></clipPath>
-  <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <radialGradient id="gl" cx="0.18" cy="0.5" r="0.6"><stop offset="0" stop-color="#0A66C2" stop-opacity=".45"/><stop offset="1" stop-color="#0A66C2" stop-opacity="0"/></radialGradient>
-</defs>
-<style>
-  .l{font:700 34px 'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;fill:#F4F4F8;letter-spacing:-.3px}
-  .s{animation:s 4.5s ease-in-out infinite;animation-delay:0.00s}
-  @keyframes s{0%{transform:translateX(-200px)}45%,100%{transform:translateX(560px)}}
-  .g{animation:g 3s ease-in-out infinite;animation-delay:-0s}
-  @keyframes g{0%,100%{opacity:.6}50%{opacity:1}}
-  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
-</style>
-<g clip-path="url(#c)">
-  <rect width="400" height="112" fill="#0C0E1A"/>
-  <rect width="400" height="112" fill="url(#gl)" class="g"/>
-  <rect x="0" y="0" width="160" height="112" fill="url(#sh)" class="s"/>
-</g>
-<rect x="1" y="1" width="398" height="110" rx="27" stroke="#0A66C2" stroke-opacity=".55" stroke-width="2"/>
-<circle cx="62" cy="56" r="34" fill="#0A66C2" fill-opacity=".16" stroke="#0A66C2" stroke-opacity=".5"/>
-<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#0A66C2" transform="translate(44 38) scale(1.5)"/>
-<text x="118" y="68" class="l">LinkedIn</text>
-<path d="M352 66 L368 50 M356 50 H368 V62" stroke="#9095AD" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1" y="1" width="398" height="110" rx="55" fill="#0A1026" stroke="#F4F1EE" stroke-opacity=".28" stroke-width="2"/>
+<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#F4F1EE" transform="translate(46 34) scale(1.85)"/><g transform="translate(116.0 69) scale(0.04)" fill="#F4F1EE" ><path transform="translate(0)" d="M62 0V-720H192V0ZM124 0V-103H546V0Z"/><path transform="translate(563)" d="M67 0V-510H193V0ZM61 -594V-733H199V-594Z"/><path transform="translate(823)" d="M67 0V-510H190V-390H193V0ZM425 0V-322Q425 -369 401 -393Q377 -417 331 -417Q291 -417 260 -399Q228 -381 211 -349Q193 -317 193 -275L180 -397Q206 -453 256 -487Q306 -520 376 -520Q459 -520 506 -473Q552 -426 552 -348V0Z"/><path transform="translate(1435)" d="M67 0V-727H193V0ZM396 0 164 -265 389 -510H541L281 -242L288 -289L551 0Z"/><path transform="translate(1958)" d="M296 10Q215 10 155 -24Q94 -58 60 -118Q27 -178 27 -256Q27 -334 60 -394Q94 -453 154 -487Q214 -520 294 -520Q370 -520 426 -488Q482 -457 513 -400Q544 -343 544 -267Q544 -253 543 -241Q542 -229 540 -217H105V-305H443L417 -281Q417 -353 384 -389Q351 -425 292 -425Q228 -425 191 -381Q153 -337 153 -254Q153 -172 191 -128Q228 -85 297 -85Q337 -85 367 -100Q397 -115 411 -146H530Q505 -74 446 -32Q386 10 296 10Z"/><path transform="translate(2534)" d="M431 0V-115L441 -113Q428 -57 378 -23Q328 10 259 10Q189 10 138 -23Q86 -55 58 -114Q30 -173 30 -253Q30 -334 59 -394Q88 -454 140 -487Q193 -520 263 -520Q335 -520 382 -485Q429 -451 440 -390L427 -389V-720H554V0ZM296 -93Q357 -93 393 -136Q430 -178 430 -255Q430 -332 393 -374Q356 -416 295 -416Q235 -416 198 -374Q161 -331 161 -254Q161 -177 198 -135Q235 -93 296 -93Z"/><path transform="translate(3155)" d="M62 0V-720H192V0Z"/><path transform="translate(3409)" d="M67 0V-510H190V-390H193V0ZM425 0V-322Q425 -369 401 -393Q377 -417 331 -417Q291 -417 260 -399Q228 -381 211 -349Q193 -317 193 -275L180 -397Q206 -453 256 -487Q306 -520 376 -520Q459 -520 506 -473Q552 -426 552 -348V0Z"/></g>
 </svg>

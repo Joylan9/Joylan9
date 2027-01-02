@@ -1,27 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="112" viewBox="0 0 400 112" role="img" aria-label="Email" fill="none">
 <title>Email</title>
-
-<defs>
-  <clipPath id="c"><rect width="400" height="112" rx="28"/></clipPath>
-  <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <radialGradient id="gl" cx="0.18" cy="0.5" r="0.6"><stop offset="0" stop-color="#EA4335" stop-opacity=".45"/><stop offset="1" stop-color="#EA4335" stop-opacity="0"/></radialGradient>
-</defs>
-<style>
-  .l{font:700 34px 'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;fill:#F4F4F8;letter-spacing:-.3px}
-  .s{animation:s 4.5s ease-in-out infinite;animation-delay:1.35s}
-  @keyframes s{0%{transform:translateX(-200px)}45%,100%{transform:translateX(560px)}}
-  .g{animation:g 3s ease-in-out infinite;animation-delay:-1.2000000000000002s}
-  @keyframes g{0%,100%{opacity:.6}50%{opacity:1}}
-  @media (prefers-reduced-motion: reduce){*{animation:none!important}}
-</style>
-<g clip-path="url(#c)">
-  <rect width="400" height="112" fill="#0C0E1A"/>
-  <rect width="400" height="112" fill="url(#gl)" class="g"/>
-  <rect x="0" y="0" width="160" height="112" fill="url(#sh)" class="s"/>
-</g>
-<rect x="1" y="1" width="398" height="110" rx="27" stroke="#EA4335" stroke-opacity=".55" stroke-width="2"/>
-<circle cx="62" cy="56" r="34" fill="#EA4335" fill-opacity=".16" stroke="#EA4335" stroke-opacity=".5"/>
-<path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335" transform="translate(44 38) scale(1.5)"/>
-<text x="118" y="68" class="l">Email</text>
-<path d="M352 66 L368 50 M356 50 H368 V62" stroke="#9095AD" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1" y="1" width="398" height="110" rx="55" fill="#0A1026" stroke="#F4F1EE" stroke-opacity=".28" stroke-width="2"/>
+<path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#F4F1EE" transform="translate(46 34) scale(1.85)"/><g transform="translate(116.0 69) scale(0.04)" fill="#F4F1EE" ><path transform="translate(0)" d="M62 0V-720H192V0ZM124 0V-103H580V0ZM124 -320V-421H545V-320ZM124 -617V-720H569V-617Z"/><path transform="translate(630)" d="M67 0V-510H190V-390H193V0ZM410 0V-329Q410 -374 388 -395Q365 -417 324 -417Q288 -417 258 -400Q228 -383 211 -352Q193 -321 193 -280L180 -397Q206 -453 255 -487Q304 -520 369 -520Q447 -520 492 -475Q537 -431 537 -361V0ZM753 0V-329Q753 -374 731 -395Q709 -417 668 -417Q631 -417 601 -400Q571 -383 554 -352Q537 -321 537 -280L515 -397Q540 -453 591 -487Q642 -520 709 -520Q789 -520 835 -474Q880 -429 880 -354V0Z"/><path transform="translate(1561)" d="M385 0Q380 -20 377 -44Q375 -68 375 -102H371V-344Q371 -384 348 -404Q326 -425 280 -425Q235 -425 209 -409Q182 -392 176 -361H55Q63 -432 123 -476Q183 -520 284 -520Q389 -520 443 -472Q497 -425 497 -333V-102Q497 -78 500 -53Q504 -28 511 0ZM208 10Q131 10 85 -28Q40 -67 40 -132Q40 -202 91 -243Q142 -284 235 -298L394 -322V-242L256 -221Q211 -214 188 -196Q166 -178 166 -146Q166 -117 187 -101Q208 -86 245 -86Q299 -86 335 -113Q371 -140 371 -179L385 -102Q365 -47 319 -19Q274 10 208 10Z"/><path transform="translate(2105)" d="M67 0V-510H193V0ZM61 -594V-733H199V-594Z"/><path transform="translate(2365)" d="M67 0V-720H193V0Z"/></g>
 </svg>
